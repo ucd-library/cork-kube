@@ -238,7 +238,7 @@ cork-kube build exec -p <project> -v <version> [options]
 | `-f, --filter <projects>` | Comma-separated list of image names to build (others are skipped) |
 | `--depth <n>` | Dependency depth. Default: `1`. Use `ALL` to build all dependencies. |
 | `--use-registry <projects>` | Use the real registry for these projects even in a dev build |
-| `--local-dev-registry <registry>` | Override the default local dev registry (`localhost/local-dev`) |
+| `--local-dev-registry <registry>` | Override the local dev registry (default: project setting, then global mapping, then `localhost/local-dev`). See [project set](project.md#local-dev-registry) |
 | `--no-cache` | Disable Docker layer caching |
 | `--no-cache-from` | Skip `--cache-from` (speeds up local builds at the cost of cache reuse) |
 | `--set-env <file>` | Write built image tags to an env file |
@@ -366,8 +366,8 @@ cork-kube build set-config [options]
 |---|---|
 | `-p, --gcb-project <project>` | Default Google Cloud Build project to use |
 | `-r, --cork-registry <url-or-path>` | Cork registry URL or local directory path |
-| `-d, --docker-registry <host:registry>` | Map a GitHub project URL to a Google Artifact Registry path for local dev builds |
-| `-l, --push-local <true\|false>` | Whether to push local dev builds to the registry |
+| `-d, --docker-registry <host:registry>` | Map a GitHub project URL to a Google Artifact Registry path for local dev builds. A per-project `cork-kube project set -r` takes precedence |
+| `-l, --push-local <true\|false>` | Whether to push local dev builds to the registry. A per-project `cork-kube project set -l` takes precedence |
 
 **Example:**
 

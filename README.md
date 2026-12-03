@@ -74,6 +74,7 @@ These commands are typically run once per developer machine when setting up a pr
 |---|---|
 | [`cork-kube project set`](docs/project.md#project-set) | Register a project config file; set GCP account or kubeconfig |
 | [`cork-kube project list`](docs/project.md#project-list) | List registered projects |
+| [`cork-kube project show`](docs/project.md#project-show) | Show a project's settings and effective local dev registry |
 | [`cork-kube activate <env>`](docs/activate.md#activate) | Set gcloud and kubectl to the project environment (alias: `init`) |
 | [`cork-kube status`](docs/activate.md#status) | Show the active gcloud and kubectl configuration |
 

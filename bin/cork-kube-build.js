@@ -3,6 +3,7 @@ import config from '../lib/config.js';
 import build from '../lib/build.js';
 import buildDependencies from '../lib/build-dependencies.js';
 import tagRelease from '../lib/tag-release.js';
+import registerRelease from '../lib/register-release.js';
 import fs from 'fs';
 import path from 'path';
 import yaml from 'js-yaml';
@@ -351,6 +352,16 @@ program
   .option('-d, --dry-run', 'print what would happen without creating the tag')
   .action(async (branch, tag, opts) => {
     await tagRelease.run(branch, tag, opts);
+  });
+
+program
+  .command('register-release')
+  .description('register a new release build, with dependency versions, in the cork-build-registry and push the change')
+  .argument('<version>', 'release version to register (e.g. 1.2.3)')
+  .option('-p, --project <project>', 'registry project name; if omitted, detected from the current directory git remote')
+  .option('-d, --dry-run', 'print the resulting build entry without writing or committing')
+  .action(async (version, opts) => {
+    await registerRelease.run(version, opts);
   });
 
 program.parse(process.argv);

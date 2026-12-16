@@ -105,7 +105,7 @@ Each secret object has a `k8sName` and a **type** that determines how the secret
 | [Key-value mappings](#key-value-mappings) | `mappings` array (default) | `Secret` (generic) | Individual key/value pairs from separate GCSM secrets |
 | [Env file](#env-file) | `fromEnvFile: true` | `Secret` (generic) | A single GCSM secret whose value is a full `KEY=VALUE` env file |
 | [TLS](#tls) | `tls: true` | `Secret` (tls) | TLS certificate and key stored as separate GCSM secrets |
-| [Kubeconfig](#kubeconfig) | `kubeconfig: true` | `ConfigMap` | Injects a kubeconfig file for use by in-cluster services |
+| [Kubeconfig](#kubeconfig) | `kubeconfig: "<role>"` | `ConfigMap` | Injects a kubeconfig file for use by in-cluster services |
 
 Deploy secrets with:
 ```bash
@@ -200,9 +200,9 @@ Set `tls: true` to create a `kubernetes.io/tls` Secret. The certificate and priv
 
 ### Kubeconfig
 
-Set `kubeconfig: true` to inject a kubeconfig file into the cluster as a **ConfigMap** (not a Secret). This is used when an in-cluster service needs to communicate with the Kubernetes API — for example, a service that manages other workloads. The `k8sName` becomes the ConfigMap name.
+Set `kubeconfig` to a [role](kubeconfig.md) name to inject that role's kubeconfig file into the cluster as a **ConfigMap** (not a Secret). This is used when an in-cluster service needs to communicate with the Kubernetes API, for example a service that manages other workloads. The `k8sName` becomes the ConfigMap name.
 
-cork-kube reads the kubeconfig registered for the environment via [`cork-kube project set -k`](project.md#project-set), falling back to `~/.kube/config`. It extracts the cluster entry matching the environment's `context` and writes it as the ConfigMap data. On `docker-desktop` the cluster server address is normalised to `https://kubernetes.docker.internal:6443`.
+Only the named role's file, `~/.kube/{project}-{env}-{role}.yaml`, is used. The role selected with `--role` (or by default) only decides which credentials deploy the ConfigMap, not what goes in it. If the file does not exist locally it is fetched from the role's `secret`. The cluster is resolved through the role's `context`, or the only/current context in the file. On `docker-desktop` the cluster server address is normalised to `https://kubernetes.docker.internal:6443`.
 
 Only supported on `docker-desktop` and `microk8s` platforms.
 
@@ -212,7 +212,7 @@ Only supported on `docker-desktop` and `microk8s` platforms.
     "local-dev": [
       {
         "k8sName": "my-service-kubeconfig",
-        "kubeconfig": true
+        "kubeconfig": "admin"
       }
     ]
   }
@@ -222,7 +222,7 @@ Only supported on `docker-desktop` and `microk8s` platforms.
 | Property | Description |
 |---|---|
 | `k8sName` | Name of the ConfigMap to create |
-| `kubeconfig` | Must be `true` |
+| `kubeconfig` | Role name, ex: `admin`. Required, `true` is no longer supported |
 
 ---
 

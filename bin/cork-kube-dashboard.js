@@ -37,6 +37,7 @@ program
   .argument('<env>', 'project environment to activate before opening')
   .option('-c, --config <config>', 'path to config file')
   .option('-p, --project <project>', 'project name')
+  .option('--role <role>', 'kubeconfig role to use.  Defaults to the first configured role')
   .action(async (env, opts) => {
     await init(env, opts, true);
 

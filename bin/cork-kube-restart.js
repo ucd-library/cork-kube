@@ -13,6 +13,7 @@ program
   .option('-p, --project <project>', 'project name')
   .option('-g, --group <group>', 'group of services to stop')
   .option('-s, --service <service>', 'service to stop')
+  .option('--role <role>', 'kubeconfig role to use.  Defaults to the first configured role')
   .option('--use-env-kubeconfig', 'use KUBECONFIG environment variable value for --kubeconfig flag')
   .option('--context <context>', 'override kubectl context name')
   .action(async (env, opts) => {

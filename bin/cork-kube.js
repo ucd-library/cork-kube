@@ -12,6 +12,7 @@ program
   .command('dashboard', 'Kubernetes dashboard helper commands')
   .command('pod', 'helpers for executing a command or logging a pod')
   .command('activate', 'Activate gcloud and kubectl for a projects environment').alias('init')
+  .command('kubeconfig', 'Generate and list role kubeconfig files for a projects environment')
   .command('project', 'Set user account or register config file to use for project')
   .command('status', 'Get the status of gcloud and kubectl')
   .command('stop', 'Stop running services for a projects environment').alias('down')

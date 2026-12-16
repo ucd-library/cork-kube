@@ -9,9 +9,9 @@ Most other cork-kube commands (`start`, `stop`, `pod`, etc.) call `activate` int
 If a GCP account is associated with the project (set via [`cork-kube project set -e`](project.md#account-verification)), `activate` will verify you are logged in as that account and exit with an error if not.
 
 ```bash
-cork-kube activate <env> [options]
+cork-kube activate <env> [role] [options]
 # alias:
-cork-kube init <env> [options]
+cork-kube init <env> [role] [options]
 ```
 
 **Arguments:**
@@ -19,6 +19,7 @@ cork-kube init <env> [options]
 | Argument | Description |
 |---|---|
 | `<env>` | The environment to activate (must match a key in `environments` in your `.cork-kube-config`) |
+| `[role]` | Optional. The [kubeconfig role](kubeconfig.md) to use, ex: `maintainer`. Defaults to the first configured role with a local file. |
 
 **Options:**
 
@@ -26,6 +27,7 @@ cork-kube init <env> [options]
 |---|---|
 | `-c, --config <config>` | Path to config file (or directory containing one) |
 | `-p, --project <project>` | Project name (if registered via `cork-kube project set`) |
+| `--refresh` | Fetch the kubeconfig from Google Cloud again, even if it exists locally. Use after a token is rotated. |
 
 **Examples:**
 
@@ -35,6 +37,9 @@ cork-kube activate -p my-project local-dev
 
 # Activate using a config file path
 cork-kube activate -c /path/to/.cork-kube-config staging
+
+# Use a specific role
+cork-kube activate -p my-project production maintainer
 
 # Using the init alias
 cork-kube init -p my-project production
@@ -53,6 +58,8 @@ cork-kube init -p my-project production
 cork-kube is a helper, not a lock-in. Once activated, you have full native access to both tools for anything cork-kube does not cover.
 
 ### Custom kubeconfig (microk8s)
+
+Use [role kubeconfigs](kubeconfig.md) for new projects. Environments with a single kubeconfig are still supported.
 
 For environments that use a kubeconfig file outside the default `~/.kube/config` (e.g. microk8s), `activate` will print an export command you need to run to make `kubectl` work in your current terminal session:
 

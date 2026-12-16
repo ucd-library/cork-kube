@@ -90,6 +90,7 @@ Defines the Kubernetes and Google Cloud settings for each environment. Keys are 
 | `zone` | GKE cluster zone (GKE only) |
 | `project` | Google Cloud project name (GKE only) |
 | `namespace` | Kubernetes namespace to use |
+| `kubeconfig` | Optional. Kubeconfig [roles](kubeconfig.md#configuration) for the environment, or a single `secret` and `context`. |
 
 ---
 

@@ -89,6 +89,8 @@ Start, stop, and restart the services defined in your `.cork-kube-config`. These
 | [`cork-kube start <env>`](docs/service-lifecycle.md#start) | Start all services for an environment (alias: `up`) |
 | [`cork-kube stop <env>`](docs/service-lifecycle.md#stop) | Stop all services for an environment (alias: `down`) |
 | [`cork-kube restart <env>`](docs/service-lifecycle.md#restart) | Rolling restart services (Deployments and StatefulSets only) |
+| [`cork-kube list services`](docs/service-lifecycle.md#list-services) | List all services in a project config |
+| [`cork-kube list groups`](docs/service-lifecycle.md#list-groups) | List service groups and the services in each group |
 
 ### Kubernetes templates
 

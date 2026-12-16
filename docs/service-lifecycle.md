@@ -13,13 +13,15 @@ Under the hood:
 - `stop` deletes those Kubernetes resources from the cluster (Deployments, StatefulSets, Services, Jobs, DaemonSets).
 - `restart` issues a rolling restart, replacing pods one at a time with no downtime (Deployments and StatefulSets only).
 
-All three commands accept `-p <project>` or `-c <config>` to identify the project, and an environment name as the first argument.
+`start`, `stop` and `restart` accept `-p <project>` or `-c <config>` to identify the project, and an environment name as the first argument.
 
 ## Commands
 
 - [start](#start) — Start all services (alias: `up`)
 - [stop](#stop) — Stop all services (alias: `down`)
 - [restart](#restart) — Rolling restart services
+- [list services](#list-services) — List all services
+- [list groups](#list-groups) — List service groups and their services
 
 ---
 
@@ -151,3 +153,75 @@ cork-kube restart -p my-project staging -s my-api
 # Restart all services in the backend group
 cork-kube restart -p my-project staging -g backend
 ```
+
+---
+
+## list services
+
+List all services defined in your `.cork-kube-config`. These are the names you can pass to `-s`.
+
+```bash
+cork-kube list services [options]
+```
+
+**Options:**
+
+| Flag | Description |
+|---|---|
+| `-p, --project <project>` | Project name. Defaults to the `.cork-kube-config` in the current directory |
+| `-v, --verbose` | Include the path, groups, templates and environments of each service, and where it is ignored |
+
+**Example:**
+
+```bash
+cork-kube list services -p my-project -v
+```
+
+```
+my-api
+  path: k8s/my-api
+  groups: backend, debug (local-dev)
+  templates: default
+  environments: local-dev, staging
+my-frontend
+  path: k8s/my-frontend
+  groups: frontend
+  environments: local-dev
+  ignored: local-dev
+```
+
+`environments` lists the environments with service-specific overrides, not every environment the service can be deployed to. Properties that are not set are left out.
+
+---
+
+## list groups
+
+List the groups defined in your `.cork-kube-config`, with the services in each group underneath. These are the names you can pass to `-g`.
+
+```bash
+cork-kube list groups [options]
+```
+
+**Options:**
+
+| Flag | Description |
+|---|---|
+| `-p, --project <project>` | Project name. Defaults to the `.cork-kube-config` in the current directory |
+
+**Example:**
+
+```bash
+cork-kube list groups -p my-project
+```
+
+```
+backend
+  my-api
+  my-worker
+debug
+  my-api (local-dev)
+frontend
+  my-frontend
+```
+
+Groups set by a `serviceTemplate` are included. If a service is only in a group for certain environments, those environments are shown in parentheses. Services without a group are not listed.

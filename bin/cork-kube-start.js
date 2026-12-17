@@ -18,7 +18,8 @@ program
   .option('--role <role>', 'kubeconfig role to use.  Defaults to the first configured role')
   .option('--use-env-kubeconfig', 'use KUBECONFIG environment variable value for --kubeconfig flag')
   .option('--context <context>', 'override kubectl context name')
-  .option('--no-secrets', 'skip deploying/cycling secrets')
+  .option('--no-secrets', 'skip deploying secrets')
+  .option('--ignore-secret-errors', 'report secret deploy failures as warnings and continue')
   .action(async (env, opts) => {
     if( opts.service && opts.group ) {
       console.error('Cannot specify both service and group, please choose one');
@@ -43,7 +44,8 @@ program
     }
 
     if( config.data.local.secrets && !opts.service && !opts.group && opts.secrets ) {
-      await deploy.secrets(opts);
+      // only pass secret options, the service --redeploy flag must never delete secrets
+      await deploy.secrets({ignoreSecretErrors: opts.ignoreSecretErrors});
     }
 
     let groupServices = [];

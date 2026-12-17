@@ -9,7 +9,7 @@ These three commands manage the lifecycle of the services defined in your `.cork
 | `docker compose restart <service>` | `cork-kube restart <env> -s <service>` |
 
 Under the hood:
-- `start` renders each service's kustomize template and applies it to the cluster. If secrets are defined, it deploys them first.
+- `start` renders each service's kustomize template and applies it to the cluster. If secrets are defined, it creates or updates them first. If a secret fails to deploy, `start` stops before deploying services.
 - `stop` deletes those Kubernetes resources from the cluster (Deployments, StatefulSets, Services, Jobs, DaemonSets).
 - `restart` issues a rolling restart, replacing pods one at a time with no downtime (Deployments and StatefulSets only).
 
@@ -52,7 +52,8 @@ cork-kube up <env> [options]
 | `-r, --redeploy` | Delete the service before redeploying. Forces a clean restart. |
 | `-d, --debug` | Debug mode — prints what would happen without applying anything |
 | `--ignore-source-mounts` | Skip source mounts even if they are defined in the config |
-| `--no-secrets` | Skip deploying/cycling secrets, even if they are defined in the config |
+| `--no-secrets` | Skip deploying secrets, even if they are defined in the config |
+| `--ignore-secret-errors` | Report secret deploy failures as warnings and continue deploying services |
 
 **Examples:**
 

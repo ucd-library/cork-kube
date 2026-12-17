@@ -116,7 +116,9 @@ Interact with running pods. cork-kube finds the right pod by service name so you
 
 | Command | Description |
 |---|---|
-| [`cork-kube secrets deploy <env>`](docs/secrets.md) | Deploy secrets from Google Cloud Secret Manager |
+| [`cork-kube secrets deploy <env>`](docs/secrets.md#secrets-deploy) | Create or update secrets from Google Cloud Secret Manager |
+| [`cork-kube secrets list <env>`](docs/secrets.md#secrets-list) | List the project's secrets and their state in the cluster |
+| [`cork-kube secrets prune <env>`](docs/secrets.md#secrets-prune) | Remove secrets in the project namespace that are no longer in the config |
 
 ### Image building
 

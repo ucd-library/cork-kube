@@ -19,7 +19,7 @@ program
   .command('start', 'Start services for a projects environment').alias('up')
   .command('restart', 'Rolling restart services for a projects environment')
   .command('list', 'List the services or service groups in a project config')
-  .command('secrets', 'Deploy secrets from Google Cloud to a projects environment')
+  .command('secrets', 'Deploy, list or prune secrets from Google Cloud for a projects environment')
   .command('version', 'Show the version of cork-kube')
 
 program.parse(process.argv);

@@ -112,6 +112,8 @@ Deploy secrets with:
 cork-kube secrets deploy -p my-project staging
 ```
 
+Every secret type accepts an optional `namespace` property. It defaults to the project namespace.
+
 ---
 
 ### Key-value mappings

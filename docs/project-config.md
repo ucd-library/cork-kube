@@ -51,10 +51,10 @@ After registration you can reference the project by name with `-p` instead of pr
 
 ```bash
 # Without registration — specify path each time
-cork-kube start -c /path/to/.cork-kube-config local-dev
+cork-kube start -c /path/to/.cork-kube-config local-dev --all
 
 # With registration — use project name
-cork-kube start -p my-project local-dev
+cork-kube start -p my-project local-dev --all
 ```
 
 If you run a cork-kube command from the directory containing `.cork-kube-config` without specifying `-c` or `-p`, cork-kube will find it automatically.

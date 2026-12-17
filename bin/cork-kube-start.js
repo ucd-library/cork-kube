@@ -12,6 +12,7 @@ program
   .option('-p, --project <project>', 'project name')
   .option('-s, --service <name>', 'only deploy a specific service')
   .option('-g, --group <name>', 'only deploy a specific group of services')
+  .option('-a, --all', 'deploy all services (and secrets)')
   .option('-r, --redeploy', 'redeploy service, deletes it first then deploys. A service must be specified')
   .option('-d, --debug', 'debug service deployment')
   .option('--ignore-source-mounts', 'ignore source mounts when deploying')
@@ -21,8 +22,13 @@ program
   .option('--no-secrets', 'skip deploying secrets')
   .option('--ignore-secret-errors', 'report secret deploy failures as warnings and continue')
   .action(async (env, opts) => {
-    if( opts.service && opts.group ) {
-      console.error('Cannot specify both service and group, please choose one');
+    let targetCount = [opts.service, opts.group, opts.all].filter(v => v).length;
+    if( targetCount === 0 ) {
+      console.error('You must specify one of --service, --group or --all');
+      process.exit(1);
+    }
+    if( targetCount > 1 ) {
+      console.error('Only one of --service, --group or --all can be specified');
       process.exit(1);
     }
 
@@ -43,7 +49,7 @@ program
       }
     }
 
-    if( config.data.local.secrets && !opts.service && !opts.group && opts.secrets ) {
+    if( config.data.local.secrets && opts.all && opts.secrets ) {
       // only pass secret options, the service --redeploy flag must never delete secrets
       await deploy.secrets({ignoreSecretErrors: opts.ignoreSecretErrors});
     }

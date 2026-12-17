@@ -13,14 +13,29 @@ program
   .argument('<env>', 'environment to stop')
   .option('-c, --config <config>', 'path to config file')
   .option('-p, --project <project>', 'project name')
-  .option('-v, --volumes', 'remove all volumes')
+  .option('-v, --volumes', 'remove all volumes (requires --all)')
   .option('-g, --group <group>', 'group of services to stop')
   .option('-s, --service <service>', 'service to stop')
+  .option('-a, --all', 'stop all services')
   .option('--force-volume-removal', 'force volume removal without confirmation (use with --volumes)')
   .option('--role <role>', 'kubeconfig role to use.  Defaults to the first configured role')
   .option('--use-env-kubeconfig', 'use KUBECONFIG environment variable value for --kubeconfig flag')
   .option('--context <context>', 'override kubectl context name')
   .action(async (env, opts) => {
+    let targetCount = [opts.service, opts.group, opts.all].filter(v => v).length;
+    if( targetCount === 0 ) {
+      console.error('You must specify one of --service, --group or --all');
+      process.exit(1);
+    }
+    if( targetCount > 1 ) {
+      console.error('Only one of --service, --group or --all can be specified');
+      process.exit(1);
+    }
+    if( opts.volumes && !opts.all ) {
+      console.error('--volumes can only be used with --all');
+      process.exit(1);
+    }
+
     env = await init(env, opts);
 
     console.log('');

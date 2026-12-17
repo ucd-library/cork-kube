@@ -11,7 +11,7 @@ cork-kube build integrates with the [cork-build-registry](https://github.com/ucd
 - The **images** each version produces and which registry they are pushed to
 - **Dependencies** on other projects in the registry (so a build can include all of its dependency chain)
 
-**A version must be registered in the cork-build-registry before it can be built.** To add a new project or version, submit a pull request to the registry repository.
+**A version must be registered in the cork-build-registry before it can be built.** To tag a release and register it, use `build tag-release` and `build register-release`; see [Releases: tagging and registering](release.md).
 
 When you run `cork-kube build gcb -p my-project -v v2.0`, cork-kube fetches the build configuration for that project and version from the registry, then submits a build job to Google Cloud Build.
 
@@ -154,6 +154,8 @@ Individual images can set `noBuildInfo: true` in their `.cork-build` configurati
 - [build show-config](#build-show-config) — Show current build configuration
 - [build show-local-repos](#build-show-local-repos) — Show registered local repos
 - [build reset-cork-registry-location](#build-reset-cork-registry-location) — Reset registry to the remote default
+- [build tag-release](release.md#build-tag-release) — Tag the latest commit on a branch (see [release.md](release.md))
+- [build register-release](release.md#build-register-release) — Register a release build in the cork-build-registry (see [release.md](release.md))
 
 ---
 

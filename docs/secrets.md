@@ -4,7 +4,7 @@ The `secrets` command deploys Kubernetes Secrets sourced from [Google Cloud Secr
 
 Secrets are defined in the `secrets` section of your `.cork-kube-config`. See [Project Config — secrets](project-config.md#secrets) for configuration details.
 
-When you run `cork-kube start` without specifying a service or group, it automatically deploys secrets before starting services. Use `cork-kube secrets deploy` directly when you want to update a secret independently of a full deployment.
+When you run `cork-kube start --all`, it automatically deploys secrets before starting services. Use `cork-kube secrets deploy` directly when you want to update a secret independently of a full deployment.
 
 ## secrets deploy
 

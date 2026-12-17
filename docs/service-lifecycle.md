@@ -4,21 +4,23 @@ These three commands manage the lifecycle of the services defined in your `.cork
 
 | docker-compose | cork-kube |
 |---|---|
-| `docker compose up` | `cork-kube start <env>` |
-| `docker compose down` | `cork-kube stop <env>` |
+| `docker compose up` | `cork-kube start <env> --all` |
+| `docker compose down` | `cork-kube stop <env> --all` |
 | `docker compose restart <service>` | `cork-kube restart <env> -s <service>` |
 
 Under the hood:
-- `start` renders each service's kustomize template and applies it to the cluster. If secrets are defined, it creates or updates them first. If a secret fails to deploy, `start` stops before deploying services.
+- `start` renders each service's kustomize template and applies it to the cluster. With `--all`, if secrets are defined, it creates or updates them first. If a secret fails to deploy, `start` stops before deploying services.
 - `stop` deletes those Kubernetes resources from the cluster (Deployments, StatefulSets, Services, Jobs, DaemonSets).
 - `restart` issues a rolling restart, replacing pods one at a time with no downtime (Deployments and StatefulSets only).
 
 `start`, `stop` and `restart` accept `-p <project>` or `-c <config>` to identify the project, and an environment name as the first argument.
 
+Each of them also requires a target: exactly one of `-s <service>`, `-g <group>` or `-a, --all`. Acting on every service is opt-in, so running one of these commands without a target is an error.
+
 ## Commands
 
-- [start](#start) — Start all services (alias: `up`)
-- [stop](#stop) — Stop all services (alias: `down`)
+- [start](#start) — Start services (alias: `up`)
+- [stop](#stop) — Stop services (alias: `down`)
 - [restart](#restart) — Rolling restart services
 - [list services](#list-services) — List all services
 - [list groups](#list-groups) — List service groups and their services
@@ -49,6 +51,7 @@ cork-kube up <env> [options]
 | `-p, --project <project>` | Project name |
 | `-s, --service <name>` | Start only a specific service |
 | `-g, --group <name>` | Start only a specific group of services |
+| `-a, --all` | Start all services. Also deploys secrets, if defined. |
 | `-r, --redeploy` | Delete the service before redeploying. Forces a clean restart. |
 | `-d, --debug` | Debug mode — prints what would happen without applying anything |
 | `--ignore-source-mounts` | Skip source mounts even if they are defined in the config |
@@ -59,7 +62,7 @@ cork-kube up <env> [options]
 
 ```bash
 # Start all services
-cork-kube start -p my-project local-dev
+cork-kube start -p my-project local-dev --all
 
 # Start a specific service
 cork-kube start -p my-project local-dev -s my-api
@@ -71,7 +74,7 @@ cork-kube start -p my-project local-dev -g backend
 cork-kube start -p my-project local-dev -s my-api -r
 
 # Debug — see what would be deployed without applying
-cork-kube start -p my-project local-dev -d
+cork-kube start -p my-project local-dev --all -d
 ```
 
 ---
@@ -100,19 +103,20 @@ cork-kube down <env> [options]
 | `-p, --project <project>` | Project name |
 | `-s, --service <service>` | Stop only a specific service |
 | `-g, --group <group>` | Stop only a specific group of services |
-| `-v, --volumes` | Also remove PersistentVolumeClaims and unbound PersistentVolumes. **Only allowed on docker-desktop** — too destructive for shared cluster contexts. |
+| `-a, --all` | Stop all services |
+| `-v, --volumes` | Requires `--all`. Also remove PersistentVolumeClaims and unbound PersistentVolumes. **Only allowed on docker-desktop** — too destructive for shared cluster contexts. |
 
 **Examples:**
 
 ```bash
 # Stop all services
-cork-kube stop -p my-project local-dev
+cork-kube stop -p my-project local-dev --all
 
 # Stop a single service
 cork-kube stop -p my-project local-dev -s my-database
 
 # Stop all services and remove persistent volumes (local dev only)
-cork-kube stop -p my-project local-dev -v
+cork-kube stop -p my-project local-dev --all -v
 ```
 
 ---
@@ -141,12 +145,13 @@ cork-kube restart <env> [options]
 | `-p, --project <project>` | Project name |
 | `-s, --service <service>` | Restart only a specific service |
 | `-g, --group <group>` | Restart only a specific group of services |
+| `-a, --all` | Restart all services |
 
 **Examples:**
 
 ```bash
 # Rolling restart all services in staging
-cork-kube restart -p my-project staging
+cork-kube restart -p my-project staging --all
 
 # Restart a single service
 cork-kube restart -p my-project staging -s my-api

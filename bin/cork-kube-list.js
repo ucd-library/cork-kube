@@ -4,6 +4,7 @@ import { Command } from 'commander';
 import path from 'path';
 import config from '../lib/config.js';
 import deploy from '../lib/deploy.js';
+import registryVersions from '../lib/registry-versions.js';
 
 const program = new Command();
 
@@ -72,6 +73,16 @@ program
         console.log(`  ignored: ${service.ignore[0].environments.join(', ') || 'all environments'}`);
       }
     }
+  });
+
+program
+  .command('versions')
+  .description('list the registered versions of a project in the cork-build-registry.  Shows the newest 3 semver versions, then any non-semver versions')
+  .argument('[project]', 'registry project name.  Defaults to the current directory git origin repo name')
+  .option('-a, --all', 'show all semver versions')
+  .option('-v, --verbose', 'include the dependency versions of each build')
+  .action(async (project, opts) => {
+    await registryVersions.run(project, opts);
   });
 
 program.parse(process.argv);

@@ -173,12 +173,21 @@ The low-level commands behind `start`. `start` runs `apply` for each service. Us
 | [`cork-kube edit <dir>`](docs/edit-overlay.md#edit) | Edit YAML values in a template via jsonpath |
 | [`cork-kube create-overlay <dir> <name>`](docs/edit-overlay.md#create-overlay) | Scaffold a new kustomize overlay |
 
+### Network
+
+Generate NetworkPolicy templates that deploy as project services. Details: [Network](docs/network.md)
+
+| Command | Description |
+|---|---|
+| [`cork-kube network ns-isolation`](docs/network.md#network-ns-isolation) | Write a default policy that isolates all services to the project namespace, and add it to the project config |
+
 ### Listing
 
 | Command | Description |
 |---|---|
 | [`cork-kube list services`](docs/service-lifecycle.md#list-services) | List all services in a project config |
 | [`cork-kube list groups`](docs/service-lifecycle.md#list-groups) | List service groups and the services in each group |
+| [`cork-kube list versions`](docs/service-lifecycle.md#list-versions) | List a project's versions in the cork-build-registry |
 | `cork-kube version` | Show the cork-kube version |
 
 ### Dashboard (deprecated)

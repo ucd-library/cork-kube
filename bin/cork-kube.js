@@ -18,6 +18,7 @@ program
   .command('stop', 'Stop running services for a projects environment').alias('down')
   .command('start', 'Start services for a projects environment').alias('up')
   .command('restart', 'Rolling restart services for a projects environment')
+  .command('network', 'Network policy helpers for a project')
   .command('list', 'List the services or service groups in a project config')
   .command('secrets', 'Deploy, list or prune secrets from Google Cloud for a projects environment')
   .command('version', 'Show the version of cork-kube')

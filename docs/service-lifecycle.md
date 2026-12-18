@@ -24,6 +24,7 @@ Each of them also requires a target: exactly one of `-s <service>`, `-g <group>`
 - [restart](#restart) — Rolling restart services
 - [list services](#list-services) — List all services
 - [list groups](#list-groups) — List service groups and their services
+- [list versions](#list-versions) — List a project's versions in the cork-build-registry
 
 ---
 
@@ -231,3 +232,42 @@ frontend
 ```
 
 Groups set by a `serviceTemplate` are included. If a service is only in a group for certain environments, those environments are shown in parentheses. Services without a group are not listed.
+
+---
+
+## list versions
+
+List the versions of a project registered in the [cork-build-registry](https://github.com/ucd-library/cork-build-registry). Semver versions (a leading `v` and pre-releases are allowed) are listed newest first, followed by any non-semver versions such as `main` or `sandbox`, in registry order. By default only the newest 3 semver versions are shown.
+
+This uses your local cork-build-registry checkout. If none is configured, you are asked for its location and it is saved (same as `cork-kube build register-release`; change it later with `cork-kube build set-config -r <dir>`). The checkout is always updated with `git pull --ff-only` first, and the command exits if the pull fails.
+
+```bash
+cork-kube list versions [project] [options]
+```
+
+**Arguments:**
+
+| Argument | Description |
+|---|---|
+| `project` | Registry project name. Defaults to the repo name of the current directory's git origin |
+
+**Options:**
+
+| Flag | Description |
+|---|---|
+| `-a, --all` | Show all semver versions, not just the newest 3 |
+| `-v, --verbose` | Include the dependency versions of each build |
+
+**Example:**
+
+```bash
+cork-kube list versions fin
+```
+
+```
+2.16.0
+2.15.1
+2.15.0
+sandbox
+(27 more, use --all)
+```
